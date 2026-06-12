@@ -78,27 +78,48 @@ flattenDevicePoints(
     return result;
   }
 
-  for (
-    let i = 0;
-    i < this.anchors.length - 1;
-    i++
-  ) {
+const count = this.closed
+  ? this.anchors.length
+  : this.anchors.length - 1;
 
-    const p0 =
-      this.anchors[
+for (
+  let i = 0;
+  i < count;
+  i++
+) {
+
+const len =
+  this.anchors.length;
+
+const p0 =
+  this.closed
+    ? this.anchors[
+        (i - 1 + len) % len
+      ]
+    : this.anchors[
         Math.max(0, i - 1)
       ];
 
-    const p1 =
-      this.anchors[i];
+const p1 =
+  this.anchors[i];
 
-    const p2 =
-      this.anchors[i + 1];
+const p2 =
+  this.closed
+    ? this.anchors[
+        (i + 1) % len
+      ]
+    : this.anchors[
+        i + 1
+      ];
 
-    const p3 =
-      this.anchors[
+const p3 =
+  this.closed
+    ? this.anchors[
+        (i + 2) % len
+      ]
+    : this.anchors[
         Math.min(
-          this.anchors.length - 1,
+          len - 1,
           i + 2
         )
       ];
@@ -199,26 +220,7 @@ flattenDevicePoints(
         this.strokeWidth
       );
     }
-
-    if (this.closed) {
-
-      r.strokeLine(
-        pts[pts.length - 1].x,
-        pts[pts.length - 1].y,
-        pts[0].x,
-        pts[0].y,
-        {
-          r: 0,
-          g: 0,
-          b: 0,
-          a: Math.round(
-            this.strokeOpacity * 255
-          )
-        },
-        this.strokeWidth
-      );
-    }
-  }
+}
 private distanceToSegment(
   px: number,
   py: number,
